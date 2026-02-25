@@ -1,0 +1,15 @@
+{
+    "ignore": [
+        "logs/*",
+        "node_modules/*",
+        "tests/*",
+        "coverage/*"
+    ],
+    "watch": [
+        "src/**/*.js",
+        "server.js",
+        "convex/**/*.ts",
+        ".env"
+    ],
+    "ext": "js,json,ts"
+}

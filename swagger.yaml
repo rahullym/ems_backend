@@ -1,0 +1,45 @@
+openapi: 3.0.0
+info:
+  title: School Management System API
+  version: 1.0.0
+  description: Production-grade backend for managing schools, students, teachers, and attendance.
+
+servers:
+  - url: http://localhost:3001
+    description: Development server
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+  /api/auth/login:
+    post:
+      summary: User login
+      responses:
+        "200":
+          description: Success
+  /api/admin/onboard/teacher:
+    post:
+      summary: Onboard teacher (Admin only)
+      responses:
+        "201":
+          description: Created
+  /api/attendance/mark:
+    post:
+      summary: Mark attendance (Teacher only)
+      responses:
+        "201":
+          description: Created

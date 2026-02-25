@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - CONVEX_DEPLOYMENT=${CONVEX_DEPLOYMENT}
+      - CONVEX_URL=${CONVEX_URL}
+      # Redis env vars removed
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev
+
+# Redis service removed
